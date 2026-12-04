@@ -8,6 +8,7 @@ class User(Base):
     __tablename__ = "users"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    username: Mapped[str | None] = mapped_column(String(64), nullable=True)
     full_name: Mapped[str] = mapped_column(String(128))
     # TODO: Drop this column in favor of TelegramUser.telegram_id
     telegram_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
@@ -22,7 +23,11 @@ class User(Base):
     )
     country_code: Mapped[str | None] = mapped_column(String(2), nullable=True)
 
-    __table_args__ = (UniqueConstraint("telegram_id", name="uq__telegram_id"),)
+    __table_args__ = (
+        # TODO: Drop this constraint along with telegram_id column
+        UniqueConstraint("telegram_id", name="uq__telegram_id"),
+        UniqueConstraint("username", name="uq__username"),
+    )
 
 
 class TelegramUser(Base):
@@ -48,7 +53,7 @@ class GitHubUser(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     full_name: Mapped[str] = mapped_column(String(128))
     github_id: Mapped[str] = mapped_column(String(32), nullable=True)
-    github_username: Mapped[str] = mapped_column(String(32), nullable=True)
+    github_username: Mapped[str] = mapped_column(String(40), nullable=True)
 
     __table_args__ = (
         UniqueConstraint(

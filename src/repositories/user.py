@@ -1,7 +1,7 @@
 from collections.abc import Sequence
 from typing import List
 
-from sqlalchemy import select
+from sqlalchemy import select, exists
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.user import User, TelegramUser, GitHubUser
@@ -59,8 +59,13 @@ class UserRepository:
         telegram_id: str,
         telegram_username: str,
     ) -> User:
-        result = User(full_name=full_name)
+        free_username = await self._lookup_free_username(telegram_username)
+        result = User(
+            username=free_username,
+            full_name=full_name,
+        )
         self.session.add(result)
+        await self.session.flush()
         tg_user = TelegramUser(
             user_id=result.id,
             full_name=full_name,
@@ -76,8 +81,13 @@ class UserRepository:
         github_id: int,
         github_username: str,
     ) -> User:
-        result = User(full_name=full_name)
+        free_username = await self._lookup_free_username(github_username)
+        result = User(
+            username=free_username,
+            full_name=full_name,
+        )
         self.session.add(result)
+        await self.session.flush()
         gh_user = GitHubUser(
             user_id=result.id,
             full_name=full_name,
@@ -86,3 +96,13 @@ class UserRepository:
         )
         self.session.add(gh_user)
         return result
+
+    async def _lookup_free_username(self, base_username: str):
+        candidate = base_username
+        counter = 1
+        while True:
+            found = await self.session.scalar(select(exists().where(User.username == candidate)))
+            if not found:
+                return candidate
+            candidate = f"{base_username}{counter}"
+            counter += 1
