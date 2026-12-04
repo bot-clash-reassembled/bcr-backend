@@ -16,17 +16,17 @@ class UserRepository:
 
     async def get_by_telegram_id(self, telegram_id: str) -> User | None:
         result = await self.session.execute(
-            select(TelegramUser).join(User).where(TelegramUser.telegram_id == telegram_id)
+            select(User).join(TelegramUser)
+            .where(TelegramUser.telegram_id == telegram_id)
         )
-        row = result.first()
-        return row[1] if row else None
+        return result.scalar_one_or_none()
 
     async def get_by_github_id(self, github_id: int) -> User | None:
         result = await self.session.execute(
-            select(GitHubUser).join(User).where(GitHubUser.github_id == str(github_id))
+            select(User).join(GitHubUser)
+            .where(GitHubUser.github_id == str(github_id))
         )
-        row = result.first()
-        return row[1] if row else None
+        return result.scalar_one_or_none()
 
     async def get_system_user_by_full_name(self, full_name: str) -> User | None:
         result = await self.session.execute(

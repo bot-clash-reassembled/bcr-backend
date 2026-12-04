@@ -3,6 +3,7 @@ import logging
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, status, Response, Request, Query
+from fastapi.responses import RedirectResponse
 
 from api.deps.auth import RequireUserDep, LoginFlow, TelegramLoginFlowDep, GitHubLoginFlowDep
 from api.shared import SESSION_TOKEN_COOKIE_NAME
@@ -69,9 +70,10 @@ async def login_via_github(
     login_request: Annotated[LoginViaGitHubRequest, Query()],
     github_login_flow: GitHubLoginFlowDep,
     request: Request,
-    response: Response,
 ):
-    return await _generic_login_handler(github_login_flow, login_request.code, request, response)
+    response = RedirectResponse(f"{settings.web_root_url}/login", status_code=status.HTTP_302_FOUND)
+    await _generic_login_handler(github_login_flow, login_request.code, request, response)
+    return response
 
 
 @router.post("/logout")
