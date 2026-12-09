@@ -1,10 +1,10 @@
 from collections.abc import Sequence
 from typing import List
 
-from sqlalchemy import select
+from sqlalchemy import select, exists
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from models.user import User
+from models.user import User, TelegramUser, GitHubUser
 
 
 class UserRepository:
@@ -16,9 +16,17 @@ class UserRepository:
 
     async def get_by_telegram_id(self, telegram_id: str) -> User | None:
         result = await self.session.execute(
-            select(User).where(User.telegram_id == telegram_id)
+            select(User).join(TelegramUser)
+            .where(TelegramUser.telegram_id == telegram_id)
         )
-        return result.scalars().first()
+        return result.scalar_one_or_none()
+
+    async def get_by_github_id(self, github_id: int) -> User | None:
+        result = await self.session.execute(
+            select(User).join(GitHubUser)
+            .where(GitHubUser.github_id == str(github_id))
+        )
+        return result.scalar_one_or_none()
 
     async def get_system_user_by_full_name(self, full_name: str) -> User | None:
         result = await self.session.execute(
@@ -37,20 +45,64 @@ class UserRepository:
         result = await self.session.execute(select(User).where(User.is_system))
         return result.scalars().all()
 
-    async def create(
-        self,
-        full_name: str,
-        telegram_id: str | None = None,
-        telegram_username: str | None = None,
-        default_league_id: int | None = None,
-        is_system: bool = False,
-    ) -> User:
+    async def create_system_user(self, full_name: str) -> User:
         result = User(
             full_name=full_name,
-            telegram_id=telegram_id,
-            telegram_username=telegram_username,
-            default_league_id=default_league_id,
-            is_system=is_system,
+            is_system=True,
         )
         self.session.add(result)
         return result
+
+    async def create_from_telegram(
+        self,
+        full_name: str,
+        telegram_id: str,
+        telegram_username: str,
+    ) -> User:
+        free_username = await self._lookup_free_username(telegram_username)
+        result = User(
+            username=free_username,
+            full_name=full_name,
+        )
+        self.session.add(result)
+        await self.session.flush()
+        tg_user = TelegramUser(
+            user_id=result.id,
+            full_name=full_name,
+            telegram_id=telegram_id,
+            telegram_username=telegram_username,
+        )
+        self.session.add(tg_user)
+        return result
+
+    async def create_from_github(
+        self,
+        full_name: str,
+        github_id: int,
+        github_username: str,
+    ) -> User:
+        free_username = await self._lookup_free_username(github_username)
+        result = User(
+            username=free_username,
+            full_name=full_name,
+        )
+        self.session.add(result)
+        await self.session.flush()
+        gh_user = GitHubUser(
+            user_id=result.id,
+            full_name=full_name,
+            github_id=str(github_id),
+            github_username=github_username,
+        )
+        self.session.add(gh_user)
+        return result
+
+    async def _lookup_free_username(self, base_username: str):
+        candidate = base_username
+        counter = 1
+        while True:
+            found = await self.session.scalar(select(exists().where(User.username == candidate)))
+            if not found:
+                return candidate
+            candidate = f"{base_username}{counter}"
+            counter += 1
