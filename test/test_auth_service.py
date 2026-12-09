@@ -3,6 +3,10 @@ from unittest.mock import AsyncMock, MagicMock, Mock, patch
 
 import httpx
 
+from config_setup import setup_config
+
+setup_config()
+
 from services.auth import AuthService
 from models.user import User
 
@@ -34,12 +38,6 @@ class GitHubAuthServiceTests(unittest.IsolatedAsyncioTestCase):
 
         with patch(
             "services.auth.httpx.AsyncClient", return_value=client
-        ), patch(
-            "core.utils.settings.web_root_url", "https://web.example.com"
-        ), patch(
-            "core.utils.settings.github_app_client_id", "github-client-id"
-        ), patch(
-            "core.utils.settings.github_app_client_secret", "github-client-secret"
         ):
             result = await self.service.get_user_by_github_code("auth-code")
 

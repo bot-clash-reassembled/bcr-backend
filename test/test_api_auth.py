@@ -4,6 +4,10 @@ from unittest.mock import AsyncMock, patch
 import jwt
 from fastapi.testclient import TestClient
 
+from config_setup import setup_config
+
+setup_config()
+
 from models.user import User
 from entrypoints.web_api import app
 
@@ -133,8 +137,6 @@ class AuthTests(unittest.TestCase):
         ), patch(
             "services.auth.AuthService.create_user_session_token",
             return_value=("github-session", 1800),
-        ), patch(
-            "api.v1.auth.settings.web_root_url", "https://web.example.com"
         ):
             response = self.client.get(
                 "/api/v1/auth/login_via_github",
@@ -213,14 +215,7 @@ class AuthTests(unittest.TestCase):
         )
 
     def test_public_config_includes_github_authorization_url(self):
-        with patch(
-            "api.v1.config.settings.telegram_bot_id", "quux"
-        ), patch(
-            "api.v1.config.settings.github_app_client_id", "github-client-id"
-        ), patch(
-            "core.utils.settings.web_root_url", "https://web.example.com"
-        ):
-            response = self.client.get("/api/v1/config")
+        response = self.client.get("/api/v1/config")
 
         self.assertEqual(200, response.status_code)
         self.assertEqual("quux", response.json()["telegram_bot_id"])
