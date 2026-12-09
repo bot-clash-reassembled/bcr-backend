@@ -31,7 +31,7 @@ class LoginFlow(Protocol):
     async def create_user_session_token(self, user: User) -> tuple[str, int]:
         ...
 
-    async def get_credentials_name(self) -> str:
+    def get_credentials_name(self) -> str:
         ...
 
 
@@ -50,7 +50,7 @@ class TelegramLoginFlow(LoginFlow):
     async def create_user_session_token(self, user: User) -> tuple[str, int]:
         return self._auth_service.create_user_session_token(user)
 
-    async def get_credentials_name(self) -> str:
+    def get_credentials_name(self) -> str:
         return "Telegram ID token"
 
 
@@ -73,7 +73,7 @@ class GitHubLoginFlow(LoginFlow):
     async def create_user_session_token(self, user: User) -> tuple[str, int]:
         return self._auth_service.create_user_session_token(user)
 
-    async def get_credentials_name(self) -> str:
+    def get_credentials_name(self) -> str:
         return "GitHub code"
 
 

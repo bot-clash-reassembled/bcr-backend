@@ -2,7 +2,7 @@ import logging
 import math
 import os
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, UTC as datetime_UTC
 
 import geoip2.database
 import geoip2.errors
@@ -118,7 +118,7 @@ class AuthService:
         token_lifespan = timedelta(days=30)
         payload = {
             SESSION_TOKEN_USER_ID_CLAIM: user.id,
-            "exp": datetime.utcnow() + token_lifespan,
+            "exp": datetime.now(datetime_UTC) + token_lifespan,
             "iss": SESSION_TOKEN_ISSUER,
         }
         session_token = jwt.encode(
