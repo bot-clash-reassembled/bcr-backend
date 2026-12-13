@@ -3,7 +3,7 @@
 Reflecting any significant changes per [keep a changelog](https://keepachangelog.com/en/1.1.0/) approach.
 
 
-## [Unreleased]
+## [v1.1] - 2026-12-13
 
 ### Added
 - Login via GitHub was implemented.
