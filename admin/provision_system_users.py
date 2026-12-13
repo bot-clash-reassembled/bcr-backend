@@ -64,9 +64,7 @@ async def _provision_system_users(reset: bool):
                 ]
                 user = await user_repo.get_system_user_by_full_name(system_user_name)
                 if not user:
-                    user = await user_repo.create(
-                        full_name=system_user_name, is_system=True
-                    )
+                    user = await user_repo.create_system_user(full_name=system_user_name)
                     await session.flush()
                     print(
                         f"Created system user with name '{system_user_name}' and ID={user.id}"
