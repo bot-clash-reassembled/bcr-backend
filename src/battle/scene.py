@@ -80,6 +80,7 @@ class BattleScene:
         self._splash_damage_func_resolver = {
             "explosion": self._extend_target_damage_area_by_explosive_splash_damage,
             "pierce": self._extend_target_damage_area_by_piercing_splash_damage,
+            "scatter": self._extend_target_damage_area_by_scatter_splash_damage,
         }
 
     # TODO: Cover with tests
@@ -128,10 +129,14 @@ class BattleScene:
         result = {
             1.0: [hit_part],
         }
+        if not weapon.has_property(BOP.DAMAGE_SPLASH_FUNCTION):
+            return result
+
         hit_part_still_alive = (
             hit_part.get_property(BOP.HIT_POINTS_LEFT) - primary_damage > 0
         )
-        if hit_part_still_alive or not weapon.has_property(BOP.DAMAGE_SPLASH_FUNCTION):
+        # TODO: Make this check property-based if/when needed
+        if hit_part_still_alive and weapon.get_property(BOP.DAMAGE_SPLASH_FUNCTION) != "scatter":
             return result
 
         splash_damage_func_name = weapon.get_property(BOP.DAMAGE_SPLASH_FUNCTION)
@@ -213,7 +218,8 @@ class BattleScene:
             for p in target.get_property(BOP.BOT_PARTS)
             if p.get_property(BOP.HIT_POINTS_LEFT) > 0
         }
-        splash_radius = int(weapon.get_property(BOP.DAMAGE_SPLASH_PARAMS))
+        splash_params = weapon.get_property(BOP.DAMAGE_SPLASH_PARAMS)
+        splash_radius = splash_params if isinstance(splash_params, int) else splash_params["radius"]
         current_radius = 1
         dissipation_ratio_step = round(1.0 / splash_radius, 1)
         hit_part_loc = hit_part.get_property(BOP.PART_LOCATION)
@@ -252,7 +258,7 @@ class BattleScene:
             result[ratio] = current_step_parts
             locations_to_process_queue.extend(new_locations_to_process)
             current_radius += 1
-        logger.debug(f"Calculated explosive damage area={result}.")
+        logger.debug(f"Calculated explosive damage area={result}")
         return result
 
     def _extend_target_damage_area_by_piercing_splash_damage(
@@ -263,7 +269,8 @@ class BattleScene:
             for p in target.get_property(BOP.BOT_PARTS)
             if p.get_property(BOP.HIT_POINTS_LEFT) > 0
         }
-        splash_depth = int(weapon.get_property(BOP.DAMAGE_SPLASH_PARAMS))
+        splash_params = weapon.get_property(BOP.DAMAGE_SPLASH_PARAMS)
+        splash_depth = splash_params if isinstance(splash_params, int) else splash_params["depth"]
         current_depth = 1
         dissipation_ratio_step = round(1.0 / splash_depth, 1)
         hit_part_depth = (
@@ -295,5 +302,44 @@ class BattleScene:
                 # Part which got hit but still alive stops splash from propagating further
                 break
             current_depth += 1
-        logger.debug(f"Calculated piercing damage area={result}.")
+        logger.debug(f"Calculated piercing damage area={result}")
+        return result
+
+    def _extend_target_damage_area_by_scatter_splash_damage(
+        self, target, hit_part, weapon, shooter_loc, shoot_vec, primary_damage
+    ):
+        splash_params = weapon.get_property(BOP.DAMAGE_SPLASH_PARAMS)
+        total_projectiles = splash_params["projectiles"]
+        projectiles_left = total_projectiles - 1  # Subtracting one since main damage is already calculated
+        orthogonal_vectors = [
+            [-shoot_vec[0], shoot_vec[1]],
+            [shoot_vec[0], -shoot_vec[1]],
+        ]
+        alive_parts = [
+            p
+            for p in target.get_property(BOP.BOT_PARTS)
+            if p.get_property(BOP.HIT_POINTS_LEFT) > 0
+        ]
+        base_ratio = 0.9
+        parts_by_ratios = {}
+        for i in range(projectiles_left):
+            random_orthogonal_vec = random.choice(orthogonal_vectors)
+            size_randomizer = random.choice([0.1, 0.2, 0.3]) + random.random() * 0.45
+            randomizer_vec = [random_orthogonal_vec[0] * size_randomizer, random_orthogonal_vec[1] * size_randomizer]
+            projectile_shoot_vec = normalize_vector(sum_vectors(shoot_vec, randomizer_vec))
+            for part in sorted(
+                alive_parts,
+                key=lambda p: int(p.get_property(BOP.PART_LOCATION)),
+            ):
+                if self._check_target_part_bbox_hit(target, part, shooter_loc, projectile_shoot_vec):
+                    if part not in parts_by_ratios:
+                        parts_by_ratios[part] = 0
+                    parts_by_ratios[part] += base_ratio
+                    break
+        result = {}
+        for k, v in parts_by_ratios.items():
+            if v not in result:
+                result[v] = []
+            result[v].append(k)
+        logger.debug(f"Calculated scatter damage area={result}")
         return result

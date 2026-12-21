@@ -60,7 +60,10 @@
     "part.drawing.function": "nailgun_v1",
     "cooldown.turns": 1,
     "damage.splash.function": "pierce",
-    "damage.splash.params": 3,
+    "damage.splash.params": {
+      "depth": 3,
+      "label": "depth up to 3 grid cells"
+    },
     "part.category": "weapon",
     "part.id": "6f143cec-f1ce-4988-b30d-8674aee8a4bc"
   },
@@ -76,9 +79,31 @@
     "part.drawing.function": "missile-launcher_v1",
     "cooldown.turns": 2,
     "damage.splash.function": "explosion",
-    "damage.splash.params": 3,
+    "damage.splash.params": {
+      "radius": 3,
+      "label": "radius up to 3 grid cells"
+    },
     "part.category": "weapon",
     "part.id": "63997205-08a1-4cab-b81f-42ce90194a64"
+  },
+  {
+    "part.name.en": "Flak Cannon FC-4",
+    "part.description.en": "Scatters hot metal pellets along line of fire for multiple hits",
+    "hit_points.max": 1,
+    "hit_points.left": 1,
+    "damage.hp.base": 1,
+    "action_points": -2,
+    "power": -1,
+    "weight": -2,
+    "part.drawing.function": "flak-cannon_v1",
+    "cooldown.turns": 1,
+    "damage.splash.function": "scatter",
+    "damage.splash.params": {
+      "projectiles": 4,
+      "label": "4 pellets in one burst"
+    },
+    "part.category": "weapon",
+    "part.id": "88f83497-d74a-417a-9518-ef9edb1b5e40"
   },
   {
     "part.name.en": "Steel Armor",
