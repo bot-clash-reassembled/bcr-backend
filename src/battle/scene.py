@@ -145,19 +145,20 @@ class BattleScene:
 
         raise NotImplementedError
 
-    def _part_location_to_canon_vec(self, part_loc):
+    def _part_location_to_canon_vec(self, bot, part_loc):
+        design_grid_size = bot.get_property(BOP.BOT_HULL_DESIGN_GRID_SIZE)
         part_loc_int = int(part_loc)
-        row_no = part_loc_int // self.DESIGN_GRID_SIZE
-        col_no = part_loc_int % self.DESIGN_GRID_SIZE
-        center_column = self.DESIGN_GRID_SIZE // 2
+        row_no = part_loc_int // design_grid_size
+        col_no = part_loc_int % design_grid_size
+        center_column = design_grid_size // 2
         return [
             (col_no - center_column) * self.SCENE_CELL_SIZE,
-            (self.DESIGN_GRID_SIZE - row_no - 1) * self.SCENE_CELL_SIZE,
+            (design_grid_size - row_no - 1) * self.SCENE_CELL_SIZE,
         ]
 
     # TODO: Make this hull type agnostic
     def _part_location_to_scene_coords(self, bot, part_loc, shift_vec=None):
-        part_loc_canon_vec = self._part_location_to_canon_vec(part_loc)
+        part_loc_canon_vec = self._part_location_to_canon_vec(bot, part_loc)
         if shift_vec is not None:
             part_loc_canon_vec = sum_vectors(part_loc_canon_vec, shift_vec)
         bot_dir_x = self._bot_directions[bot][0]
@@ -213,6 +214,7 @@ class BattleScene:
         splash_radius = splash_params if isinstance(splash_params, int) else splash_params["radius"]
         current_radius = 1
         dissipation_ratio_step = round(1.0 / splash_radius, 1)
+        design_grid_size = target.get_property(BOP.BOT_HULL_DESIGN_GRID_SIZE)
         hit_part_loc = hit_part.get_property(BOP.PART_LOCATION)
         locations_to_process_queue = [hit_part_loc]
         affected_area = set()
@@ -225,14 +227,16 @@ class BattleScene:
             dissipated_dmg = round(primary_damage * ratio)
             while len(locations_to_process_queue) > 0:
                 location = int(locations_to_process_queue.pop(0))
+                location_row = location // design_grid_size
+                location_column = location % design_grid_size
                 location_candidates = [
-                    str(location - 1),
-                    str(location - self.DESIGN_GRID_SIZE),
-                    str(location + 1),
-                    str(location + self.DESIGN_GRID_SIZE),
+                    str(location - 1) if location_column > 0 else None,
+                    str(location - design_grid_size) if location_row > 0 else None,
+                    str(location + 1) if location_column < (design_grid_size - 1) else None,
+                    str(location + design_grid_size) if location_row < (design_grid_size - 1) else None,
                 ]
                 for loc_candidate in location_candidates:
-                    if loc_candidate in affected_area:
+                    if loc_candidate is None or loc_candidate in affected_area:
                         continue
                     affected_area.add(loc_candidate)
                     loc_candidate_part = None
@@ -258,8 +262,9 @@ class BattleScene:
         splash_depth = splash_params if isinstance(splash_params, int) else splash_params["depth"]
         current_depth = 1
         dissipation_ratio_step = round(1.0 / splash_depth, 1)
+        design_grid_size = target.get_property(BOP.BOT_HULL_DESIGN_GRID_SIZE)
         hit_part_depth = (
-            int(hit_part.get_property(BOP.PART_LOCATION)) // self.DESIGN_GRID_SIZE
+            int(hit_part.get_property(BOP.PART_LOCATION)) // design_grid_size
         )
         result = {}
         while current_depth < splash_depth:
@@ -267,7 +272,7 @@ class BattleScene:
             current_layer_parts = (
                 p
                 for loc, p in alive_parts_resolver.items()
-                if (int(loc) // self.DESIGN_GRID_SIZE) == current_layer_depth
+                if (int(loc) // design_grid_size) == current_layer_depth
             )
             ratio = 1.0 - dissipation_ratio_step * current_depth
             dissipated_dmg = round(primary_damage * ratio)
