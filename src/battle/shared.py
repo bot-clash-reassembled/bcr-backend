@@ -32,6 +32,7 @@ class BattleObjectProperty:
     HIT_POINTS_MAX = "hit_points.max"
     HIT_POINTS_LEFT = "hit_points.left"
     BOT_PARTS = "bot.parts"
+    BOT_PARTS_LOOKUP = "bot.parts_lookup"
     POWER = "power"
     WEIGHT = "weight"
     ACTION_POINTS = "action_points"
@@ -57,6 +58,11 @@ class BattleObjectProperty:
     BOT_VITALITY_GAUGES_MAX = "bot.vitality.gauges.max"
     BOT_VITALITY_GAUGES_CURRENT = "bot.vitality.gauges.current"
     PART_ID = "part.id"
+    SHIELD_POINTS_MAX = "shield_points.max"
+    SHIELD_POINTS_LEFT = "shield_points.left"
+    SHIELD_POINTS_COVERAGE = "shield_points.coverage"
+    SHIELD_POINTS_REGEN_RATE = "shield_points.regen_rate"
+    BOT_HULL_DESIGN_GRID_SIZE = "bot_hull.design_grid_size"
 
 
 def get_bot_name(bot):
@@ -65,3 +71,56 @@ def get_bot_name(bot):
 
 def get_part_name(part):
     return part.get_property(BattleObjectProperty.PART_NAME_EN)
+
+
+def get_alive_parts(bot = None, bot_parts = None):
+    if bot is None and bot_parts is None:
+        raise ValueError("Either bot or bot_parts should be provided")
+    if bot_parts is None:
+        bot_parts = bot.get_property(BattleObjectProperty.BOT_PARTS) or []
+    alive_parts = (
+        p
+        for p in bot_parts
+        if p.get_property(BattleObjectProperty.HIT_POINTS_LEFT) > 0
+    )
+    return alive_parts
+
+
+def find_bot_shields(bot):
+    shield_parts = (
+        p
+        for p in get_alive_parts(bot=bot)
+        if p.has_property(BattleObjectProperty.SHIELD_POINTS_COVERAGE) and p.get_property(BattleObjectProperty.SHIELD_POINTS_COVERAGE) > 0
+    )
+    return shield_parts
+
+
+def find_parts_covered_by_shield(bot, shield):
+    design_grid_size = bot.get_property(BattleObjectProperty.BOT_HULL_DESIGN_GRID_SIZE)
+    shield_loc = int(shield.get_property(BattleObjectProperty.PART_LOCATION))
+    shield_row = shield_loc // design_grid_size
+    shield_column = shield_loc % design_grid_size
+    raw_covered_parts_locs = []
+    if shield_row > 0:
+        # Top row
+        raw_covered_parts_locs.extend([
+            shield_loc - design_grid_size - 1 if shield_column > 0 else None,
+            shield_loc - design_grid_size,
+            shield_loc - design_grid_size + 1 if shield_column < (design_grid_size - 1) else None,
+        ])
+    # Central row
+    raw_covered_parts_locs.extend([
+        shield_loc - 1 if shield_column > 0 else None,
+        None,  # Shield itself is excluded obviously
+        shield_loc + 1 if shield_column < (design_grid_size - 1) else None,
+    ])
+    if shield_row < (design_grid_size - 1):
+        # Bottom row
+        raw_covered_parts_locs.extend([
+            shield_loc + design_grid_size - 1 if shield_column > 0 else None,
+            shield_loc + design_grid_size,
+            shield_loc + design_grid_size + 1 if shield_column < (design_grid_size - 1) else None,
+        ])
+    bot_parts_lookup = bot.get_property(BattleObjectProperty.BOT_PARTS_LOOKUP) or {}
+    covered_parts_locs = [str(l) for l in raw_covered_parts_locs if l is not None and str(l) in bot_parts_lookup]
+    return covered_parts_locs

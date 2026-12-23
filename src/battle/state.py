@@ -1,6 +1,17 @@
+import logging
 import random
 
-from battle.shared import BattleObjectProperty as BOP
+from battle.shared import (
+    BattleObjectProperty as BOP,
+    get_bot_name,
+    get_part_name,
+    get_alive_parts,
+    find_bot_shields,
+    find_parts_covered_by_shield,
+)
+
+
+logger = logging.getLogger(__name__)
 
 
 class BattleEvent:
@@ -28,6 +39,21 @@ class BattleState:
                 BOP.BOT_ACTION_POINTS_LEFT,
                 bot.get_property(BOP.BOT_ACTION_POINTS_AVAILABLE),
             )
+
+            bot_parts_lookup = bot.get_property(BOP.BOT_PARTS_LOOKUP) or {}
+            for shield in find_bot_shields(bot):
+                parts_covered_by_shield = (bot_parts_lookup[p_loc] for p_loc in find_parts_covered_by_shield(bot, shield))
+                alive_covered_parts = list(get_alive_parts(bot_parts=parts_covered_by_shield))
+                min_sp_left = min((p.get_property(BOP.SHIELD_POINTS_LEFT) for p in alive_covered_parts))
+                parts_with_min_sp_left = [p for p in alive_covered_parts if p.get_property(BOP.SHIELD_POINTS_LEFT) == min_sp_left]
+                part_to_regen_sp = random.choice(parts_with_min_sp_left) if len(parts_with_min_sp_left) > 0 else None
+                if part_to_regen_sp is not None:
+                    new_sp_left_value = min(
+                        part_to_regen_sp.get_property(BOP.SHIELD_POINTS_LEFT) + shield.get_property(BOP.SHIELD_POINTS_REGEN_RATE),
+                        part_to_regen_sp.get_property(BOP.SHIELD_POINTS_MAX),
+                    )
+                    part_to_regen_sp.set_property(BOP.SHIELD_POINTS_LEFT, new_sp_left_value)
+                    logger.debug(f"Bot {get_bot_name(bot)} regenerated shield for part {get_part_name(part_to_regen_sp)} - bumped from {min_sp_left} to {new_sp_left_value}")
 
     def get_bots_in_order_of_move(self):
         playable_bots_copy = self.playable_bots.copy()

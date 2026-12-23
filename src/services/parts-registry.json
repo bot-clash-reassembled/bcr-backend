@@ -125,5 +125,18 @@
     "part.drawing.function": "active-steel-armor_v1",
     "part.category": "armor",
     "part.id": "5a0c81bc-e7b2-448b-be27-d23d2c0490c3"
+  },
+  {
+    "part.name.en": "Energy Shield STD-1",
+    "part.description.en": "Absorbs incoming damage to covered parts, regenerates every turn",
+    "hit_points.max": 1,
+    "hit_points.left": 1,
+    "shield_points.coverage": 3,
+    "shield_points.regen_rate": 1,
+    "power": -4,
+    "weight": -2,
+    "part.drawing.function": "energy-shield_v1",
+    "part.category": "armor",
+    "part.id": "f94cb8b3-90a6-4b34-9b70-d80779a811b0"
   }
 ]

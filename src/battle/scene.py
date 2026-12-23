@@ -3,7 +3,7 @@ import random
 
 from math import sqrt, cos, sin, pi
 
-from battle.shared import BattleObjectProperty as BOP, get_bot_name, get_part_name
+from battle.shared import BattleObjectProperty as BOP, get_bot_name, get_part_name, get_alive_parts
 
 
 logger = logging.getLogger(__name__)
@@ -104,13 +104,8 @@ class BattleScene:
             return {}, None
 
         primary_damage = calculate_weapon_primary_damage(bot, weapon_to_use)
-        alive_parts = (
-            p
-            for p in target.get_property(BOP.BOT_PARTS)
-            if p.get_property(BOP.HIT_POINTS_LEFT) > 0
-        )
         for part in sorted(
-            alive_parts,
+            get_alive_parts(bot=target),
             key=lambda p: int(p.get_property(BOP.PART_LOCATION)),
         ):
             if self._check_target_part_bbox_hit(target, part, shooter_loc, shoot_vec):
@@ -213,11 +208,7 @@ class BattleScene:
     def _extend_target_damage_area_by_explosive_splash_damage(
         self, target, hit_part, weapon, shooter_loc, shoot_vec, primary_damage
     ):
-        alive_parts_resolver = {
-            p.get_property(BOP.PART_LOCATION): p
-            for p in target.get_property(BOP.BOT_PARTS)
-            if p.get_property(BOP.HIT_POINTS_LEFT) > 0
-        }
+        alive_parts_resolver = {p.get_property(BOP.PART_LOCATION): p for p in get_alive_parts(bot=target)}
         splash_params = weapon.get_property(BOP.DAMAGE_SPLASH_PARAMS)
         splash_radius = splash_params if isinstance(splash_params, int) else splash_params["radius"]
         current_radius = 1
@@ -249,9 +240,7 @@ class BattleScene:
                         current_step_parts.append(alive_parts_resolver[loc_candidate])
                     if (
                         loc_candidate_part is None
-                        or loc_candidate_part.get_property(BOP.HIT_POINTS_LEFT)
-                        - dissipated_dmg
-                        <= 0
+                        or not self._check_if_part_is_alive_after_damage(loc_candidate_part, dissipated_dmg)
                     ):
                         # Part which got hit but still alive stops splash from propagating further
                         new_locations_to_process.append(loc_candidate)
@@ -264,11 +253,7 @@ class BattleScene:
     def _extend_target_damage_area_by_piercing_splash_damage(
         self, target, hit_part, weapon, shooter_loc, shoot_vec, primary_damage
     ):
-        alive_parts_resolver = {
-            p.get_property(BOP.PART_LOCATION): p
-            for p in target.get_property(BOP.BOT_PARTS)
-            if p.get_property(BOP.HIT_POINTS_LEFT) > 0
-        }
+        alive_parts_resolver = {p.get_property(BOP.PART_LOCATION): p for p in get_alive_parts(bot=target)}
         splash_params = weapon.get_property(BOP.DAMAGE_SPLASH_PARAMS)
         splash_depth = splash_params if isinstance(splash_params, int) else splash_params["depth"]
         current_depth = 1
@@ -296,8 +281,7 @@ class BattleScene:
                     break
             if (
                 layer_hit_part is not None
-                and layer_hit_part.get_property(BOP.HIT_POINTS_LEFT) - dissipated_dmg
-                > 0
+                and self._check_if_part_is_alive_after_damage(layer_hit_part, dissipated_dmg)
             ):
                 # Part which got hit but still alive stops splash from propagating further
                 break
@@ -315,11 +299,7 @@ class BattleScene:
             [-shoot_vec[0], shoot_vec[1]],
             [shoot_vec[0], -shoot_vec[1]],
         ]
-        alive_parts = [
-            p
-            for p in target.get_property(BOP.BOT_PARTS)
-            if p.get_property(BOP.HIT_POINTS_LEFT) > 0
-        ]
+        alive_parts = list(get_alive_parts(bot=target))
         base_ratio = 0.9
         parts_by_ratios = {}
         for i in range(projectiles_left):
@@ -343,3 +323,13 @@ class BattleScene:
             result[v].append(k)
         logger.debug(f"Calculated scatter damage area={result}")
         return result
+
+    @staticmethod
+    def _check_if_part_is_alive_after_damage(part, damage):
+        if part.has_property(BOP.SHIELD_POINTS_LEFT):
+            sp_left = part.get_property(BOP.SHIELD_POINTS_LEFT)
+            if damage > sp_left:
+                damage -= sp_left
+            else:
+                return True
+        return (part.get_property(BOP.HIT_POINTS_LEFT) - damage) > 0

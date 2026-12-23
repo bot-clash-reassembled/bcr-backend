@@ -10,14 +10,17 @@ from battle.shared import BattleObjectProperty as BOP, BattleObject, get_bot_nam
 
 def build_bot(bot_name, bot_parts_dict, bot_id=None):
     bot_design_parts = []
+    bot_parts_lookup = {}
     # TODO: Rework parts loading to preserve location info properly
     for loc, part in bot_parts_dict.items():
         part_for_list = BattleObject(part)
         part_for_list.set_property(BOP.PART_LOCATION, loc)
         bot_design_parts.append(part_for_list)
+        bot_parts_lookup[loc] = part_for_list
     bop_props = {
         BOP.BOT_DESIGN_NAME: bot_name,
         BOP.BOT_PARTS: bot_design_parts,
+        BOP.BOT_PARTS_LOOKUP: bot_parts_lookup,
     }
     if bot_id:
         bop_props[BOP.BOT_DESIGN_ID] = bot_id
