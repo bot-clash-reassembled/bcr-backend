@@ -174,17 +174,18 @@ class BattleScene:
 
     def _check_target_overall_bbox_hit(self, target, shoot_loc, shoot_vec):
         shift_vec_len = self.SCENE_CELL_SIZE / 2
+        grid_size = target.get_property(BOP.BOT_HULL_DESIGN_GRID_SIZE)
         left_lower_corner = self._part_location_to_scene_coords(
-            target, "156", [-shift_vec_len, -shift_vec_len]
+            target, str(grid_size * (grid_size - 1)), [-shift_vec_len, -shift_vec_len]
         )
         left_upper_corner = self._part_location_to_scene_coords(
             target, "0", [-shift_vec_len, shift_vec_len]
         )
         right_upper_corner = self._part_location_to_scene_coords(
-            target, "12", [shift_vec_len, shift_vec_len]
+            target, str(grid_size - 1), [shift_vec_len, shift_vec_len]
         )
         right_lower_corner = self._part_location_to_scene_coords(
-            target, "168", [shift_vec_len, -shift_vec_len]
+            target, str(grid_size * grid_size - 1), [shift_vec_len, -shift_vec_len]
         )
         target_bbox_coords = [
             left_lower_corner,
@@ -242,9 +243,9 @@ class BattleScene:
                     if loc_candidate is None or loc_candidate in affected_area:
                         continue
                     affected_area.add(loc_candidate)
-                    loc_candidate_part = None
-                    if loc_candidate in alive_parts_resolver:
-                        current_step_parts.append(alive_parts_resolver[loc_candidate])
+                    loc_candidate_part = alive_parts_resolver.get(loc_candidate)
+                    if loc_candidate_part is not None:
+                        current_step_parts.append(loc_candidate_part)
                     if (
                         loc_candidate_part is None
                         or not self._does_part_block_splash_after_damage(loc_candidate_part, weapon, dissipated_dmg)
@@ -304,8 +305,8 @@ class BattleScene:
         total_projectiles = splash_params["projectiles"]
         projectiles_left = total_projectiles - 1  # Subtracting one since main damage is already calculated
         orthogonal_vectors = [
-            [-shoot_vec[0], shoot_vec[1]],
-            [shoot_vec[0], -shoot_vec[1]],
+            [-shoot_vec[1], shoot_vec[0]],
+            [shoot_vec[1], -shoot_vec[0]],
         ]
         alive_parts = list(get_alive_parts(bot=target))
         base_ratio = 0.9

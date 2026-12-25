@@ -44,6 +44,8 @@ class BattleState:
             for shield in find_bot_shields(bot):
                 parts_covered_by_shield = (bot_parts_lookup[p_loc] for p_loc in find_parts_covered_by_shield(bot, shield))
                 alive_covered_parts = list(get_alive_parts(bot_parts=parts_covered_by_shield))
+                if not alive_covered_parts:
+                    continue
                 min_sp_left = min((p.get_property(BOP.SHIELD_POINTS_LEFT) for p in alive_covered_parts))
                 parts_with_min_sp_left = [p for p in alive_covered_parts if p.get_property(BOP.SHIELD_POINTS_LEFT) == min_sp_left]
                 part_to_regen_sp = random.choice(parts_with_min_sp_left) if len(parts_with_min_sp_left) > 0 else None

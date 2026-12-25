@@ -73,7 +73,6 @@ async def _provision_system_users(reset: bool):
 
                 # 2. Create a design for a template if not exists
                 system_user_designs = await design_repo.list_by_user(user.id)
-                total_designs = len(system_user_designs)
                 latest_design = next((d for d in system_user_designs if d.name == template_name), None)
                 if latest_design is None:
                     random_color = random.choice(DESIGN_COLOR_OPTIONS)
@@ -81,7 +80,7 @@ async def _provision_system_users(reset: bool):
                         user_id=user.id,
                         name=template_name,
                         color=random_color,
-                        slot=total_designs + 1,
+                        slot=max((d.slot for d in system_user_designs), default=0) + 1,
                         parts=template["parts"],
                     )
                     await session.flush()

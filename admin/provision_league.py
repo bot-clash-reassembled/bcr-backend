@@ -65,8 +65,7 @@ async def provision_league(league_id: int, league_name: str, reset: bool):
             system_users = await user_repo.list_system_users()
             for su in system_users:
                 su_designs = await design_repo.list_by_user(su.id)
-                su_designs.sort('slot', reverse=True)
-                latest_su_design = next(iter(su_designs))
+                latest_su_design = max(su_designs, key=lambda design: design.slot)
                 await participation_repo.create(su.id, latest_su_design.id, league.id)
                 print(
                     f"Added participation for {latest_su_design.name} in league {league.name}"
