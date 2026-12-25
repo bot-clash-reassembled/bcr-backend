@@ -14,9 +14,10 @@ from services.design_template import DesignTemplateService
 
 
 DESIGN_TEMPLATE_NAMES_TO_SYSTEM_USER_NAMES = {
-    "Machine Gun Bot v1.1": "Machine Gunner",
     "Nail Gun Bot v1.1": "Nail Technician",
     "Missile Launcher Bot v1.1": "Rocketeer",
+    "Flak Cannon Bot v1.0": "Flaker",
+    "Machine Gun Bot v2.0": "Machine Gunner",
 }
 
 DESIGN_COLOR_OPTIONS = [
@@ -72,13 +73,15 @@ async def _provision_system_users(reset: bool):
 
                 # 2. Create a design for a template if not exists
                 system_user_designs = await design_repo.list_by_user(user.id)
-                if not system_user_designs:
+                total_designs = len(system_user_designs)
+                latest_design = next((d for d in system_user_designs if d.name == template_name), None)
+                if latest_design is None:
                     random_color = random.choice(DESIGN_COLOR_OPTIONS)
                     design = await design_repo.create(
                         user_id=user.id,
                         name=template_name,
                         color=random_color,
-                        slot=1,
+                        slot=total_designs + 1,
                         parts=template["parts"],
                     )
                     await session.flush()

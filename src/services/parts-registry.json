@@ -111,7 +111,7 @@
   },
   {
     "part.name.en": "EMP Missile SB-1",
-    "part.description.en": "TBD",
+    "part.description.en": "Anti-shield explosive missile, useless to deal actual damage",
     "hit_points.max": 1,
     "hit_points.left": 1,
     "damage.hp.base": 3,
