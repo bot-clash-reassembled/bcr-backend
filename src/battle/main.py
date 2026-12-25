@@ -13,6 +13,7 @@ from battle.shared import (
     get_alive_parts,
     find_bot_shields,
     find_parts_covered_by_shield,
+    weapon_affects_only_shields,
 )
 from battle.io import load_bot_designs, store_battle_results
 from battle.scene import BattleScene
@@ -204,8 +205,9 @@ def determine_weapon_to_use(available_weapons):
     return weapons_sorted_by_dpt[0]
 
 
-def adjust_bot_parts_after_damage(bot, primary_damage, target_damage_area):
+def adjust_bot_parts_after_damage(bot, weapon, primary_damage, target_damage_area):
     any_part_received_hp_damage = False
+    weapon_affects_shields_only = weapon_affects_only_shields(weapon)
     for dmg_ratio, affected_parts in target_damage_area.items():
         damage_to_parts = round(primary_damage * dmg_ratio)
         for part in affected_parts:
@@ -221,6 +223,9 @@ def adjust_bot_parts_after_damage(bot, primary_damage, target_damage_area):
                         lambda v: v - hp_damage_to_part,
                     )
                     continue
+            if weapon_affects_shields_only:
+                continue
+
             part.update_property(
                 BOP.HIT_POINTS_LEFT,
                 lambda v: v - hp_damage_to_part,
@@ -327,7 +332,7 @@ def run_battle(battle_state, battle_scene):
                     continue
 
                 any_part_received_hp_damage = adjust_bot_parts_after_damage(
-                    target, primary_damage, target_damage_area
+                    target, weapon_to_use, primary_damage, target_damage_area
                 )
                 # TODO: Fix this indexing
                 original_part_hit = target_damage_area[1.0][0]

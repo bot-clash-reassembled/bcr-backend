@@ -3,7 +3,13 @@ import random
 
 from math import sqrt, cos, sin, pi
 
-from battle.shared import BattleObjectProperty as BOP, get_bot_name, get_part_name, get_alive_parts
+from battle.shared import (
+    BattleObjectProperty as BOP,
+    get_bot_name,
+    get_part_name,
+    get_alive_parts,
+    weapon_affects_only_shields,
+)
 
 
 logger = logging.getLogger(__name__)
@@ -130,8 +136,8 @@ class BattleScene:
         hit_part_still_alive = (
             hit_part.get_property(BOP.HIT_POINTS_LEFT) - primary_damage > 0
         )
-        # TODO: Make this check property-based if/when needed
-        if hit_part_still_alive and weapon.get_property(BOP.DAMAGE_SPLASH_FUNCTION) != "scatter":
+        splash_damage_is_not_scatter = weapon.get_property(BOP.DAMAGE_SPLASH_FUNCTION) != "scatter"
+        if hit_part_still_alive and splash_damage_is_not_scatter and not weapon_affects_only_shields(weapon):
             return result
 
         splash_damage_func_name = weapon.get_property(BOP.DAMAGE_SPLASH_FUNCTION)
@@ -244,7 +250,7 @@ class BattleScene:
                         current_step_parts.append(alive_parts_resolver[loc_candidate])
                     if (
                         loc_candidate_part is None
-                        or not self._check_if_part_is_alive_after_damage(loc_candidate_part, dissipated_dmg)
+                        or not self._does_part_block_splash_after_damage(loc_candidate_part, weapon, dissipated_dmg)
                     ):
                         # Part which got hit but still alive stops splash from propagating further
                         new_locations_to_process.append(loc_candidate)
@@ -286,7 +292,7 @@ class BattleScene:
                     break
             if (
                 layer_hit_part is not None
-                and self._check_if_part_is_alive_after_damage(layer_hit_part, dissipated_dmg)
+                and self._does_part_block_splash_after_damage(layer_hit_part, weapon, dissipated_dmg)
             ):
                 # Part which got hit but still alive stops splash from propagating further
                 break
@@ -330,7 +336,9 @@ class BattleScene:
         return result
 
     @staticmethod
-    def _check_if_part_is_alive_after_damage(part, damage):
+    def _does_part_block_splash_after_damage(part, weapon, damage):
+        if weapon_affects_only_shields(weapon):
+            return False
         if part.has_property(BOP.SHIELD_POINTS_LEFT):
             sp_left = part.get_property(BOP.SHIELD_POINTS_LEFT)
             if damage > sp_left:

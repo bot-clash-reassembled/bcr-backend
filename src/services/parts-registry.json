@@ -40,6 +40,7 @@
     "hit_points.left": 1,
     "damage.hp.base": 1,
     "damage.hp.aux": 1,
+    "damage.affects_points": "both",
     "action_points": -1,
     "power": -1,
     "weight": -1,
@@ -54,6 +55,7 @@
     "hit_points.max": 1,
     "hit_points.left": 1,
     "damage.hp.base": 3,
+    "damage.affects_points": "both",
     "action_points": -3,
     "power": -2,
     "weight": -1,
@@ -73,6 +75,7 @@
     "hit_points.max": 1,
     "hit_points.left": 1,
     "damage.hp.base": 5,
+    "damage.affects_points": "both",
     "action_points": -5,
     "power": -2,
     "weight": -2,
@@ -92,6 +95,7 @@
     "hit_points.max": 1,
     "hit_points.left": 1,
     "damage.hp.base": 1,
+    "damage.affects_points": "both",
     "action_points": -2,
     "power": -1,
     "weight": -2,
@@ -104,6 +108,26 @@
     },
     "part.category": "weapon",
     "part.id": "88f83497-d74a-417a-9518-ef9edb1b5e40"
+  },
+  {
+    "part.name.en": "EMP Missile SB-1",
+    "part.description.en": "TBD",
+    "hit_points.max": 1,
+    "hit_points.left": 1,
+    "damage.hp.base": 3,
+    "damage.affects_points": "shield",
+    "action_points": -3,
+    "power": -1,
+    "weight": -2,
+    "part.drawing.function": "emp-missile_v1",
+    "cooldown.turns": 1,
+    "damage.splash.function": "explosion",
+    "damage.splash.params": {
+      "radius": 3,
+      "label": "radius up to 3 grid cells"
+    },
+    "part.category": "weapon",
+    "part.id": "1792db4a-9549-4e94-9d77-eb779c98a234"
   },
   {
     "part.name.en": "Steel Armor",

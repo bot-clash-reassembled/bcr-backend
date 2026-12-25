@@ -63,6 +63,7 @@ class BattleObjectProperty:
     SHIELD_POINTS_COVERAGE = "shield_points.coverage"
     SHIELD_POINTS_REGEN_RATE = "shield_points.regen_rate"
     BOT_HULL_DESIGN_GRID_SIZE = "bot_hull.design_grid_size"
+    DAMAGE_AFFECTS_POINTS = "damage.affects_points"
 
 
 def get_bot_name(bot):
@@ -124,3 +125,8 @@ def find_parts_covered_by_shield(bot, shield):
     bot_parts_lookup = bot.get_property(BattleObjectProperty.BOT_PARTS_LOOKUP) or {}
     covered_parts_locs = [str(l) for l in raw_covered_parts_locs if l is not None and str(l) in bot_parts_lookup]
     return covered_parts_locs
+
+
+def weapon_affects_only_shields(weapon):
+    return (weapon.has_property(BattleObjectProperty.DAMAGE_AFFECTS_POINTS) and
+            weapon.get_property(BattleObjectProperty.DAMAGE_AFFECTS_POINTS) == "shield")
