@@ -64,6 +64,8 @@ class BattleObjectProperty:
     SHIELD_POINTS_REGEN_RATE = "shield_points.regen_rate"
     BOT_HULL_DESIGN_GRID_SIZE = "bot_hull.design_grid_size"
     DAMAGE_AFFECTS_POINTS = "damage.affects_points"
+    BOT_SHIELD_POINTS_MAX = "bot.shield_points.max"
+    BOT_SHIELD_POINTS_LEFT = "bot.shield_points.left"
 
 
 def get_bot_name(bot):

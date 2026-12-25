@@ -133,11 +133,8 @@ class BattleScene:
         if not weapon.has_property(BOP.DAMAGE_SPLASH_FUNCTION):
             return result
 
-        hit_part_still_alive = (
-            hit_part.get_property(BOP.HIT_POINTS_LEFT) - primary_damage > 0
-        )
         splash_damage_is_not_scatter = weapon.get_property(BOP.DAMAGE_SPLASH_FUNCTION) != "scatter"
-        if hit_part_still_alive and splash_damage_is_not_scatter and not weapon_affects_only_shields(weapon):
+        if self._does_part_block_splash_after_damage(hit_part, weapon, primary_damage) and splash_damage_is_not_scatter:
             return result
 
         splash_damage_func_name = weapon.get_property(BOP.DAMAGE_SPLASH_FUNCTION)

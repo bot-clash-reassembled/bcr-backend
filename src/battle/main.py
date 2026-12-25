@@ -75,6 +75,17 @@ def calculate_bot_metrics(bot):
         )
     result[BOP.BOT_ACTION_POINTS_EXCEEDING_MIN_COST] = ap_available - min_ap_cost
 
+    result[BOP.BOT_SHIELD_POINTS_MAX] = reduce(
+        lambda s, p: s + p.get_property(BOP.SHIELD_POINTS_MAX),
+        (p for p in bot_parts if p.has_property(BOP.SHIELD_POINTS_MAX)),
+        0,
+    )
+    result[BOP.BOT_SHIELD_POINTS_LEFT] = reduce(
+        lambda s, p: s + p.get_property(BOP.SHIELD_POINTS_LEFT),
+        (p for p in alive_parts if p.has_property(BOP.SHIELD_POINTS_LEFT)),
+        0,
+    )
+
     return result
 
 
@@ -286,14 +297,23 @@ def log_battle_event(battle_state, event_type, event_data=None):
     battle_state.log_event(dict(event_type=event_type, event_data=event_data))
 
 
+def calculate_bot_shield_ratio(metrics):
+    sp_max = metrics[BOP.BOT_SHIELD_POINTS_MAX]
+    sp_ratio = metrics[BOP.BOT_SHIELD_POINTS_LEFT] / sp_max if sp_max > 0 else 0
+    return round(sp_ratio, 4)
+
+
 def run_battle(battle_state, battle_scene):
     while not battle_state.battle_is_over():
+        battle_state.initialize_turn_state()
         log_battle_event(
             battle_state,
             BattleEvent.BATTLE_NEW_TURN,
-            dict(current_turn=battle_state.current_turn),
+            dict(
+                current_turn=battle_state.current_turn,
+                bot_shield_ratios={get_bot_name(b): calculate_bot_shield_ratio(calculate_bot_metrics(b)) for b in battle_state.playable_bots},
+            ),
         )
-        battle_state.initialize_turn_state()
         while not battle_state.current_turn_is_over():
             for bot in battle_state.get_bots_in_order_of_move():
                 if battle_state.battle_is_over():
@@ -351,6 +371,7 @@ def run_battle(battle_state, battle_scene):
                             target, metrics
                         ),
                         damage_absorbed_by_shields=not any_part_received_hp_damage,
+                        target_shield_ratio=calculate_bot_shield_ratio(metrics),
                     ),
                 )
                 logging.debug(
