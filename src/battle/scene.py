@@ -310,17 +310,21 @@ class BattleScene:
         ]
         alive_parts = list(get_alive_parts(bot=target))
         base_ratio = 0.9
+        scatter_point = diff_vectors(
+            self._part_location_to_scene_coords(target, hit_part.get_property(BOP.PART_LOCATION)),
+            [shoot_vec[0] * self.SCENE_CELL_SIZE * 5, shoot_vec[1] * self.SCENE_CELL_SIZE * 5],
+        )
         parts_by_ratios = {}
         for i in range(projectiles_left):
             random_orthogonal_vec = random.choice(orthogonal_vectors)
-            size_randomizer = random.choice([0.1, 0.2, 0.3]) + random.random() * 0.45
+            size_randomizer = random.choice([0.1, 0.2, 0.3]) + random.random() * 0.2
             randomizer_vec = [random_orthogonal_vec[0] * size_randomizer, random_orthogonal_vec[1] * size_randomizer]
             projectile_shoot_vec = normalize_vector(sum_vectors(shoot_vec, randomizer_vec))
             for part in sorted(
                 alive_parts,
                 key=lambda p: int(p.get_property(BOP.PART_LOCATION)),
             ):
-                if self._check_target_part_bbox_hit(target, part, shooter_loc, projectile_shoot_vec):
+                if self._check_target_part_bbox_hit(target, part, scatter_point, projectile_shoot_vec):
                     if part not in parts_by_ratios:
                         parts_by_ratios[part] = 0
                     parts_by_ratios[part] += base_ratio
