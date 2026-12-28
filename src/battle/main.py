@@ -170,9 +170,18 @@ def discover_bot_available_weapons(bot):
     return [*weapons_which_can_be_used]
 
 
-# TODO: Cover with tests
-def calculate_weapon_dpt(weapon):
-    return weapon.get_property(BOP.DAMAGE_HP_BASE)
+def calculate_weapon_sort_key(weapon):
+    wp_affect_type = weapon.get_property(BOP.DAMAGE_AFFECTS_POINTS) if weapon.has_property(BOP.DAMAGE_AFFECTS_POINTS) else 'both'
+    match wp_affect_type:
+        case 'health':
+            wp_affect_type_sort_part = 2
+        case 'both':
+            wp_affect_type_sort_part = 1
+        case 'shield':
+            wp_affect_type_sort_part = 0
+        case _:
+            raise NotImplementedError(f"Unknown weapon affects points value: {wp_affect_type}")
+    return wp_affect_type_sort_part, weapon.get_property(BOP.DAMAGE_HP_BASE)
 
 
 def handle_bot_idle_action(bot, ap_cost=-1):
@@ -208,12 +217,13 @@ def determine_weapon_target(bot, playable_bots, weapon_to_use):
 
 
 def determine_weapon_to_use(available_weapons):
+    if len(available_weapons) < 1:
+        return None
     if len(available_weapons) == 1:
         return available_weapons[0]
-    weapons_sorted_by_dpt = sorted(
-        available_weapons, key=lambda w: calculate_weapon_dpt(w), reverse=True
-    )
-    return weapons_sorted_by_dpt[0]
+    return sorted(
+        available_weapons, key=lambda w: calculate_weapon_sort_key(w), reverse=True
+    )[0]
 
 
 def adjust_bot_parts_after_damage(bot, weapon, primary_damage, target_damage_area):

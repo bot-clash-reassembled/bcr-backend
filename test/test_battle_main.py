@@ -4,6 +4,7 @@ from unittest.mock import patch
 from battle.main import (
     adjust_bot_parts_after_damage,
     calculate_bot_metrics,
+    calculate_weapon_sort_key,
     run_battle,
     simulate_battle,
 )
@@ -196,3 +197,50 @@ class BattleShieldDamageTests(unittest.TestCase):
         self.assertEqual(0.3333, hit_events[0]["target_shield_ratio"])
         self.assertFalse(hit_events[1]["damage_absorbed_by_shields"])
         self.assertEqual(0, hit_events[1]["target_shield_ratio"])
+
+
+class WeaponSortKeyTests(unittest.TestCase):
+    @staticmethod
+    def _weapon(affects_points=None, damage_hp_base=10):
+        props = {BOP.DAMAGE_HP_BASE: damage_hp_base}
+        if affects_points is not None:
+            props[BOP.DAMAGE_AFFECTS_POINTS] = affects_points
+        return BattleObject(props)
+
+    def test_health_affecting_weapon_gets_highest_priority(self):
+        weapon = self._weapon("health", 10)
+
+        self.assertEqual((2, 10), calculate_weapon_sort_key(weapon))
+
+    def test_both_affecting_weapon_gets_middle_priority(self):
+        weapon = self._weapon("both", 10)
+
+        self.assertEqual((1, 10), calculate_weapon_sort_key(weapon))
+
+    def test_shield_affecting_weapon_gets_lowest_priority(self):
+        weapon = self._weapon("shield", 10)
+
+        self.assertEqual((0, 10), calculate_weapon_sort_key(weapon))
+
+    def test_missing_affects_points_defaults_to_both(self):
+        weapon = self._weapon(None, 7)
+
+        self.assertEqual((1, 7), calculate_weapon_sort_key(weapon))
+
+    def test_damage_hp_base_is_second_sort_component(self):
+        low = self._weapon("health", 5)
+        high = self._weapon("health", 20)
+
+        self.assertLess(calculate_weapon_sort_key(low), calculate_weapon_sort_key(high))
+
+    def test_affect_type_takes_precedence_over_damage(self):
+        shield_weak = self._weapon("shield", 1)
+        health_strong = self._weapon("health", 100)
+
+        self.assertLess(
+            calculate_weapon_sort_key(shield_weak), calculate_weapon_sort_key(health_strong)
+        )
+
+    def test_unknown_affects_points_raises_not_implemented(self):
+        with self.assertRaises(NotImplementedError):
+            calculate_weapon_sort_key(self._weapon("plasma", 10))
