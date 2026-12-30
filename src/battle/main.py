@@ -10,6 +10,10 @@ from battle.shared import (
     BattleObject,
     get_bot_name,
     get_part_name,
+    get_alive_parts,
+    find_bot_shields,
+    find_parts_covered_by_shield,
+    weapon_affects_only_shields,
 )
 from battle.io import load_bot_designs, store_battle_results
 from battle.scene import BattleScene
@@ -26,7 +30,7 @@ def calculate_bot_metrics(bot):
         0,
     )
 
-    alive_parts = [p for p in bot_parts if p.get_property(BOP.HIT_POINTS_LEFT) > 0]
+    alive_parts = list(get_alive_parts(bot_parts=bot_parts))
     result[BOP.BOT_HIT_POINTS_LEFT] = reduce(
         lambda s, p: s + p.get_property(BOP.HIT_POINTS_LEFT),
         alive_parts,
@@ -70,6 +74,17 @@ def calculate_bot_metrics(bot):
             (abs(p.get_property(BOP.ACTION_POINTS)) for p in actionable_alive_parts)
         )
     result[BOP.BOT_ACTION_POINTS_EXCEEDING_MIN_COST] = ap_available - min_ap_cost
+
+    result[BOP.BOT_SHIELD_POINTS_MAX] = reduce(
+        lambda s, p: s + p.get_property(BOP.SHIELD_POINTS_MAX),
+        (p for p in bot_parts if p.has_property(BOP.SHIELD_POINTS_MAX)),
+        0,
+    )
+    result[BOP.BOT_SHIELD_POINTS_LEFT] = reduce(
+        lambda s, p: s + p.get_property(BOP.SHIELD_POINTS_LEFT),
+        (p for p in alive_parts if p.has_property(BOP.SHIELD_POINTS_LEFT)),
+        0,
+    )
 
     return result
 
@@ -138,7 +153,7 @@ def discover_bot_available_weapons(bot):
         and p.get_property(BOP.ACTION_POINTS) < 0
         and p.has_property(BOP.DAMAGE_HP_BASE)
     )
-    alive_weapons = (w for w in weapon_parts if w.get_property(BOP.HIT_POINTS_LEFT) > 0)
+    alive_weapons = get_alive_parts(bot_parts=weapon_parts)
     weapons_not_in_cooldown = (
         w
         for w in alive_weapons
@@ -155,9 +170,18 @@ def discover_bot_available_weapons(bot):
     return [*weapons_which_can_be_used]
 
 
-# TODO: Cover with tests
-def calculate_weapon_dpt(weapon):
-    return weapon.get_property(BOP.DAMAGE_HP_BASE)
+def calculate_weapon_sort_key(weapon):
+    wp_affect_type = weapon.get_property(BOP.DAMAGE_AFFECTS_POINTS) if weapon.has_property(BOP.DAMAGE_AFFECTS_POINTS) else 'both'
+    match wp_affect_type:
+        case 'health':
+            wp_affect_type_sort_part = 2
+        case 'both':
+            wp_affect_type_sort_part = 1
+        case 'shield':
+            wp_affect_type_sort_part = 0
+        case _:
+            raise NotImplementedError(f"Unknown weapon affects points value: {wp_affect_type}")
+    return wp_affect_type_sort_part, weapon.get_property(BOP.DAMAGE_HP_BASE)
 
 
 def handle_bot_idle_action(bot, ap_cost=-1):
@@ -193,22 +217,51 @@ def determine_weapon_target(bot, playable_bots, weapon_to_use):
 
 
 def determine_weapon_to_use(available_weapons):
+    if len(available_weapons) < 1:
+        return None
     if len(available_weapons) == 1:
         return available_weapons[0]
-    weapons_sorted_by_dpt = sorted(
-        available_weapons, key=lambda w: calculate_weapon_dpt(w), reverse=True
-    )
-    return weapons_sorted_by_dpt[0]
+    return sorted(
+        available_weapons, key=lambda w: calculate_weapon_sort_key(w), reverse=True
+    )[0]
 
 
-def adjust_bot_parts_hp_after_damage(bot, primary_damage, target_damage_area):
+def adjust_bot_parts_after_damage(bot, weapon, primary_damage, target_damage_area):
+    any_part_received_hp_damage = False
+    weapon_affects_shields_only = weapon_affects_only_shields(weapon)
     for dmg_ratio, affected_parts in target_damage_area.items():
         damage_to_parts = round(primary_damage * dmg_ratio)
         for part in affected_parts:
+            hp_damage_to_part = damage_to_parts
+            if part.has_property(BOP.SHIELD_POINTS_LEFT):
+                sp_left = part.get_property(BOP.SHIELD_POINTS_LEFT)
+                if hp_damage_to_part > sp_left:
+                    part.set_property(BOP.SHIELD_POINTS_LEFT, 0)
+                    hp_damage_to_part -= sp_left
+                else:
+                    part.update_property(
+                        BOP.SHIELD_POINTS_LEFT,
+                        lambda v: v - hp_damage_to_part,
+                    )
+                    continue
+            if weapon_affects_shields_only:
+                continue
+
             part.update_property(
                 BOP.HIT_POINTS_LEFT,
-                lambda v: v - damage_to_parts,
+                lambda v: v - hp_damage_to_part,
             )
+            any_part_received_hp_damage = True
+
+            part_is_dead = part.get_property(BOP.HIT_POINTS_LEFT) <= 0
+            part_is_shield = part.has_property(BOP.SHIELD_POINTS_COVERAGE) and part.get_property(BOP.SHIELD_POINTS_COVERAGE) > 0
+            if part_is_dead and part_is_shield:
+                bot_parts_lookup = bot.get_property(BOP.BOT_PARTS_LOOKUP) or {}
+                alive_covered_parts = get_alive_parts(bot_parts=(bot_parts_lookup[p_loc] for p_loc in find_parts_covered_by_shield(bot, part)))
+                for p in alive_covered_parts:
+                    p.set_property(BOP.SHIELD_POINTS_LEFT, 0)
+
+    return any_part_received_hp_damage
 
 
 def adjust_bot_apa_after_damage(bot, new_bot_apa):
@@ -254,14 +307,23 @@ def log_battle_event(battle_state, event_type, event_data=None):
     battle_state.log_event(dict(event_type=event_type, event_data=event_data))
 
 
+def calculate_bot_shield_ratio(metrics):
+    sp_max = metrics[BOP.BOT_SHIELD_POINTS_MAX]
+    sp_ratio = metrics[BOP.BOT_SHIELD_POINTS_LEFT] / sp_max if sp_max > 0 else 0
+    return round(sp_ratio, 4)
+
+
 def run_battle(battle_state, battle_scene):
     while not battle_state.battle_is_over():
+        battle_state.initialize_turn_state()
         log_battle_event(
             battle_state,
             BattleEvent.BATTLE_NEW_TURN,
-            dict(current_turn=battle_state.current_turn),
+            dict(
+                current_turn=battle_state.current_turn,
+                bot_shield_ratios={get_bot_name(b): calculate_bot_shield_ratio(calculate_bot_metrics(b)) for b in battle_state.playable_bots},
+            ),
         )
-        battle_state.initialize_turn_state()
         while not battle_state.current_turn_is_over():
             for bot in battle_state.get_bots_in_order_of_move():
                 if battle_state.battle_is_over():
@@ -299,8 +361,8 @@ def run_battle(battle_state, battle_scene):
                     )
                     continue
 
-                adjust_bot_parts_hp_after_damage(
-                    target, primary_damage, target_damage_area
+                any_part_received_hp_damage = adjust_bot_parts_after_damage(
+                    target, weapon_to_use, primary_damage, target_damage_area
                 )
                 # TODO: Fix this indexing
                 original_part_hit = target_damage_area[1.0][0]
@@ -318,6 +380,8 @@ def run_battle(battle_state, battle_scene):
                         target_vitality_percentage=calculate_bot_vitality_percentage(
                             target, metrics
                         ),
+                        damage_absorbed_by_shields=not any_part_received_hp_damage,
+                        target_shield_ratio=calculate_bot_shield_ratio(metrics),
                     ),
                 )
                 logging.debug(
@@ -340,12 +404,28 @@ def run_battle(battle_state, battle_scene):
 
 def simulate_battle(battle_state):
     for bot in battle_state.playable_bots:
+        # TODO: This should actually be filled by designer upon hull selection
+        bot.set_property(BOP.BOT_HULL_DESIGN_GRID_SIZE, BattleScene.DESIGN_GRID_SIZE)
+
+        bot_parts_lookup = bot.get_property(BOP.BOT_PARTS_LOOKUP) or {}
+        for shield in find_bot_shields(bot):
+            shield_loc = shield.get_property(BOP.PART_LOCATION)
+            shield_coverage = shield.get_property(BOP.SHIELD_POINTS_COVERAGE)
+            for p_loc in find_parts_covered_by_shield(bot, shield):
+                part_at_loc = bot_parts_lookup[p_loc]
+                if part_at_loc.has_property(BOP.SHIELD_POINTS_MAX):
+                    logging.error(f"While processing shield at {shield_loc} found part at {p_loc} with shield points already initialized, probably duplicated shields")
+                    return
+                part_at_loc.set_property(BOP.SHIELD_POINTS_MAX, shield_coverage)
+                part_at_loc.set_property(BOP.SHIELD_POINTS_LEFT, shield_coverage)
+
         metrics = calculate_bot_metrics(bot)
         if check_if_bot_is_defeated(bot, metrics):
             logging.error(f"Bot {get_bot_name(bot)} config is invalid, exiting")
             return
         for name, value in metrics.items():
             bot.set_property(name, value)
+
         max_gauges = {
             p: v for p, v in calculate_vitality_gauges(metrics).items() if v > 1
         }

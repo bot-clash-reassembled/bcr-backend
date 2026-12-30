@@ -1,246 +1,5 @@
 [
   {
-    "name": "Machine Gun Bot v1.1",
-    "parts": {
-      "4": {
-        "power": -1,
-        "weight": -2,
-        "part.name.en": "Active Steel Armor",
-        "part.description.en": "Even tougher armor which consumes energy",
-        "hit_points.max": 6,
-        "hit_points.left": 6,
-        "part.drawing.function": "active-steel-armor_v1",
-        "part.category": "armor",
-        "part.id": "5a0c81bc-e7b2-448b-be27-d23d2c0490c3"
-      },
-      "12": {
-        "power": -1,
-        "weight": -2,
-        "part.name.en": "Active Steel Armor",
-        "part.description.en": "Even tougher armor which consumes energy",
-        "hit_points.max": 6,
-        "hit_points.left": 6,
-        "part.drawing.function": "active-steel-armor_v1",
-        "part.category": "armor",
-        "part.id": "5a0c81bc-e7b2-448b-be27-d23d2c0490c3"
-      },
-      "13": {
-        "power": -1,
-        "weight": -1,
-        "part.name.en": "Heavy Machine Gun",
-        "part.description.en": "Weapon of rapid fire & capable of bursting damage x2",
-        "action_points": -1,
-        "cooldown.turns": 0.5,
-        "damage.hp.base": 1,
-        "damage.hp.aux": 1,
-        "hit_points.max": 1,
-        "hit_points.left": 1,
-        "part.drawing.function": "machine-gun_v1",
-        "part.category": "weapon",
-        "part.id": "dbe2eeab-4b75-43f2-baa7-3608a1ff052f"
-      },
-      "14": {
-        "power": -1,
-        "weight": -2,
-        "part.name.en": "Active Steel Armor",
-        "part.description.en": "Even tougher armor which consumes energy",
-        "hit_points.max": 6,
-        "hit_points.left": 6,
-        "part.drawing.function": "active-steel-armor_v1",
-        "part.category": "armor",
-        "part.id": "5a0c81bc-e7b2-448b-be27-d23d2c0490c3"
-      },
-      "21": {
-        "power": -1,
-        "weight": -1,
-        "part.name.en": "Silicon CPU Mark I",
-        "part.description.en": "CPU is used for targeting & firing bot weapons",
-        "action_points": 1,
-        "hit_points.max": 1,
-        "hit_points.left": 1,
-        "part.drawing.function": "cpu_v1",
-        "part.category": "ap",
-        "part.id": "73c2a233-3ab6-4bb9-8d69-23ad0b4ddf89"
-      },
-      "22": {
-        "power": -1,
-        "weight": -1,
-        "part.name.en": "Silicon CPU Mark I",
-        "part.description.en": "CPU is used for targeting & firing bot weapons",
-        "action_points": 1,
-        "hit_points.max": 1,
-        "hit_points.left": 1,
-        "part.drawing.function": "cpu_v1",
-        "part.category": "ap",
-        "part.id": "73c2a233-3ab6-4bb9-8d69-23ad0b4ddf89"
-      },
-      "23": {
-        "power": -1,
-        "weight": -1,
-        "part.name.en": "Silicon CPU Mark I",
-        "part.description.en": "CPU is used for targeting & firing bot weapons",
-        "action_points": 1,
-        "hit_points.max": 1,
-        "hit_points.left": 1,
-        "part.drawing.function": "cpu_v1",
-        "part.category": "ap",
-        "part.id": "73c2a233-3ab6-4bb9-8d69-23ad0b4ddf89"
-      },
-      "29": {
-        "weight": -2,
-        "part.name.en": "Steel Armor",
-        "part.description.en": "Tough & heavy piece of metal which blocks incoming damage",
-        "hit_points.max": 4,
-        "hit_points.left": 4,
-        "part.drawing.function": "steel-armor_v1",
-        "part.category": "armor",
-        "part.id": "6963bcec-5e73-45b3-9187-8daf23a304b2"
-      },
-      "30": {
-        "power": 3,
-        "weight": -1,
-        "part.name.en": "Power Block SC1",
-        "part.description.en": "This block powers up parts which require energy",
-        "hit_points.max": 1,
-        "hit_points.left": 1,
-        "part.drawing.function": "power_v1",
-        "part.category": "power",
-        "part.id": "d1ecac4e-0ff7-4891-a477-aa47e56c2666"
-      },
-      "31": {
-        "power": 3,
-        "weight": -1,
-        "part.name.en": "Power Block SC1",
-        "part.description.en": "This block powers up parts which require energy",
-        "hit_points.max": 1,
-        "hit_points.left": 1,
-        "part.drawing.function": "power_v1",
-        "part.category": "power",
-        "part.id": "d1ecac4e-0ff7-4891-a477-aa47e56c2666"
-      },
-      "32": {
-        "power": 3,
-        "weight": -1,
-        "part.name.en": "Power Block SC1",
-        "part.description.en": "This block powers up parts which require energy",
-        "hit_points.max": 1,
-        "hit_points.left": 1,
-        "part.drawing.function": "power_v1",
-        "part.category": "power",
-        "part.id": "d1ecac4e-0ff7-4891-a477-aa47e56c2666"
-      },
-      "33": {
-        "weight": -2,
-        "part.name.en": "Steel Armor",
-        "part.description.en": "Tough & heavy piece of metal which blocks incoming damage",
-        "hit_points.max": 4,
-        "hit_points.left": 4,
-        "part.drawing.function": "steel-armor_v1",
-        "part.category": "armor",
-        "part.id": "6963bcec-5e73-45b3-9187-8daf23a304b2"
-      },
-      "38": {
-        "power": -1,
-        "weight": 3,
-        "part.name.en": "Gasoline Engine v1",
-        "part.description.en": "Engine allows bot to carry around weight of its parts",
-        "hit_points.max": 1,
-        "hit_points.left": 1,
-        "part.drawing.function": "engine_v1",
-        "part.category": "weight",
-        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c"
-      },
-      "39": {
-        "power": 3,
-        "weight": -1,
-        "part.name.en": "Power Block SC1",
-        "part.description.en": "This block powers up parts which require energy",
-        "hit_points.max": 1,
-        "hit_points.left": 1,
-        "part.drawing.function": "power_v1",
-        "part.category": "power",
-        "part.id": "d1ecac4e-0ff7-4891-a477-aa47e56c2666"
-      },
-      "40": {
-        "power": -1,
-        "weight": 3,
-        "part.name.en": "Gasoline Engine v1",
-        "part.description.en": "Engine allows bot to carry around weight of its parts",
-        "hit_points.max": 1,
-        "hit_points.left": 1,
-        "part.drawing.function": "engine_v1",
-        "part.category": "weight",
-        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c"
-      },
-      "41": {
-        "power": 3,
-        "weight": -1,
-        "part.name.en": "Power Block SC1",
-        "part.description.en": "This block powers up parts which require energy",
-        "hit_points.max": 1,
-        "hit_points.left": 1,
-        "part.drawing.function": "power_v1",
-        "part.category": "power",
-        "part.id": "d1ecac4e-0ff7-4891-a477-aa47e56c2666"
-      },
-      "42": {
-        "power": -1,
-        "weight": 3,
-        "part.name.en": "Gasoline Engine v1",
-        "part.description.en": "Engine allows bot to carry around weight of its parts",
-        "hit_points.max": 1,
-        "hit_points.left": 1,
-        "part.drawing.function": "engine_v1",
-        "part.category": "weight",
-        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c"
-      },
-      "48": {
-        "power": -1,
-        "weight": 3,
-        "part.name.en": "Gasoline Engine v1",
-        "part.description.en": "Engine allows bot to carry around weight of its parts",
-        "hit_points.max": 1,
-        "hit_points.left": 1,
-        "part.drawing.function": "engine_v1",
-        "part.category": "weight",
-        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c"
-      },
-      "49": {
-        "power": -1,
-        "weight": 3,
-        "part.name.en": "Gasoline Engine v1",
-        "part.description.en": "Engine allows bot to carry around weight of its parts",
-        "hit_points.max": 1,
-        "hit_points.left": 1,
-        "part.drawing.function": "engine_v1",
-        "part.category": "weight",
-        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c"
-      },
-      "50": {
-        "power": -1,
-        "weight": 3,
-        "part.name.en": "Gasoline Engine v1",
-        "part.description.en": "Engine allows bot to carry around weight of its parts",
-        "hit_points.max": 1,
-        "hit_points.left": 1,
-        "part.drawing.function": "engine_v1",
-        "part.category": "weight",
-        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c"
-      },
-      "58": {
-        "power": -1,
-        "weight": 3,
-        "part.name.en": "Gasoline Engine v1",
-        "part.description.en": "Engine allows bot to carry around weight of its parts",
-        "hit_points.max": 1,
-        "hit_points.left": 1,
-        "part.drawing.function": "engine_v1",
-        "part.category": "weight",
-        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c"
-      }
-    }
-  },
-  {
     "name": "Nail Gun Bot v1.1",
     "parts": {
       "4": {
@@ -767,6 +526,589 @@
         "part.drawing.function": "engine_v1",
         "part.category": "weight",
         "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c"
+      }
+    }
+  },
+  {
+    "name": "Machine Gun Bot v2.0",
+    "parts": {
+      "4": {
+        "weight": -2,
+        "part.id": "6963bcec-5e73-45b3-9187-8daf23a304b2",
+        "part.name.en": "Steel Armor",
+        "part.category": "armor",
+        "hit_points.max": 4,
+        "hit_points.left": 4,
+        "part.description.en": "Tough & heavy piece of metal which blocks incoming damage",
+        "part.drawing.function": "steel-armor_v1"
+      },
+      "12": {
+        "weight": -2,
+        "part.id": "6963bcec-5e73-45b3-9187-8daf23a304b2",
+        "part.name.en": "Steel Armor",
+        "part.category": "armor",
+        "hit_points.max": 4,
+        "hit_points.left": 4,
+        "part.description.en": "Tough & heavy piece of metal which blocks incoming damage",
+        "part.drawing.function": "steel-armor_v1"
+      },
+      "13": {
+        "power": -4,
+        "weight": -3,
+        "part.id": "f94cb8b3-90a6-4b34-9b70-d80779a811b0",
+        "part.name.en": "Energy Shield STD-1",
+        "part.category": "armor",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Absorbs incoming damage to covered parts, regenerates every turn",
+        "part.drawing.function": "energy-shield_v1",
+        "shield_points.coverage": 3,
+        "shield_points.regen_rate": 1
+      },
+      "14": {
+        "weight": -2,
+        "part.id": "6963bcec-5e73-45b3-9187-8daf23a304b2",
+        "part.name.en": "Steel Armor",
+        "part.category": "armor",
+        "hit_points.max": 4,
+        "hit_points.left": 4,
+        "part.description.en": "Tough & heavy piece of metal which blocks incoming damage",
+        "part.drawing.function": "steel-armor_v1"
+      },
+      "21": {
+        "power": -1,
+        "weight": -1,
+        "part.id": "73c2a233-3ab6-4bb9-8d69-23ad0b4ddf89",
+        "part.name.en": "Silicon CPU Mark I",
+        "action_points": 1,
+        "part.category": "ap",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "CPU is used for targeting & firing bot weapons",
+        "part.drawing.function": "cpu_v1"
+      },
+      "22": {
+        "power": -1,
+        "weight": -1,
+        "part.id": "dbe2eeab-4b75-43f2-baa7-3608a1ff052f",
+        "part.name.en": "Heavy Machine Gun",
+        "action_points": -1,
+        "damage.hp.aux": 1,
+        "part.category": "weapon",
+        "cooldown.turns": 0.5,
+        "damage.hp.base": 1,
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Weapon of rapid fire & capable of bursting damage x2",
+        "damage.affects_points": "both",
+        "part.drawing.function": "machine-gun_v1"
+      },
+      "23": {
+        "power": -1,
+        "weight": -1,
+        "part.id": "73c2a233-3ab6-4bb9-8d69-23ad0b4ddf89",
+        "part.name.en": "Silicon CPU Mark I",
+        "action_points": 1,
+        "part.category": "ap",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "CPU is used for targeting & firing bot weapons",
+        "part.drawing.function": "cpu_v1"
+      },
+      "29": {
+        "weight": -2,
+        "part.id": "6963bcec-5e73-45b3-9187-8daf23a304b2",
+        "part.name.en": "Steel Armor",
+        "part.category": "armor",
+        "hit_points.max": 4,
+        "hit_points.left": 4,
+        "part.description.en": "Tough & heavy piece of metal which blocks incoming damage",
+        "part.drawing.function": "steel-armor_v1"
+      },
+      "30": {
+        "power": 3,
+        "weight": -1,
+        "part.id": "d1ecac4e-0ff7-4891-a477-aa47e56c2666",
+        "part.name.en": "Power Block SC1",
+        "part.category": "power",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "This block powers up parts which require energy",
+        "part.drawing.function": "power_v1"
+      },
+      "31": {
+        "power": -1,
+        "weight": -1,
+        "part.id": "73c2a233-3ab6-4bb9-8d69-23ad0b4ddf89",
+        "part.name.en": "Silicon CPU Mark I",
+        "action_points": 1,
+        "part.category": "ap",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "CPU is used for targeting & firing bot weapons",
+        "part.drawing.function": "cpu_v1"
+      },
+      "32": {
+        "power": 3,
+        "weight": -1,
+        "part.id": "d1ecac4e-0ff7-4891-a477-aa47e56c2666",
+        "part.name.en": "Power Block SC1",
+        "part.category": "power",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "This block powers up parts which require energy",
+        "part.drawing.function": "power_v1"
+      },
+      "33": {
+        "weight": -2,
+        "part.id": "6963bcec-5e73-45b3-9187-8daf23a304b2",
+        "part.name.en": "Steel Armor",
+        "part.category": "armor",
+        "hit_points.max": 4,
+        "hit_points.left": 4,
+        "part.description.en": "Tough & heavy piece of metal which blocks incoming damage",
+        "part.drawing.function": "steel-armor_v1"
+      },
+      "38": {
+        "power": -1,
+        "weight": 3,
+        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c",
+        "part.name.en": "Gasoline Engine v1",
+        "part.category": "weight",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Engine allows bot to carry around weight of its parts",
+        "part.drawing.function": "engine_v1"
+      },
+      "39": {
+        "power": 3,
+        "weight": -1,
+        "part.id": "d1ecac4e-0ff7-4891-a477-aa47e56c2666",
+        "part.name.en": "Power Block SC1",
+        "part.category": "power",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "This block powers up parts which require energy",
+        "part.drawing.function": "power_v1"
+      },
+      "40": {
+        "power": -1,
+        "weight": 3,
+        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c",
+        "part.name.en": "Gasoline Engine v1",
+        "part.category": "weight",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Engine allows bot to carry around weight of its parts",
+        "part.drawing.function": "engine_v1"
+      },
+      "41": {
+        "power": 3,
+        "weight": -1,
+        "part.id": "d1ecac4e-0ff7-4891-a477-aa47e56c2666",
+        "part.name.en": "Power Block SC1",
+        "part.category": "power",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "This block powers up parts which require energy",
+        "part.drawing.function": "power_v1"
+      },
+      "42": {
+        "power": -1,
+        "weight": 3,
+        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c",
+        "part.name.en": "Gasoline Engine v1",
+        "part.category": "weight",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Engine allows bot to carry around weight of its parts",
+        "part.drawing.function": "engine_v1"
+      },
+      "48": {
+        "power": 3,
+        "weight": -1,
+        "part.id": "d1ecac4e-0ff7-4891-a477-aa47e56c2666",
+        "part.name.en": "Power Block SC1",
+        "part.category": "power",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "This block powers up parts which require energy",
+        "part.drawing.function": "power_v1"
+      },
+      "49": {
+        "power": -1,
+        "weight": 3,
+        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c",
+        "part.name.en": "Gasoline Engine v1",
+        "part.category": "weight",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Engine allows bot to carry around weight of its parts",
+        "part.drawing.function": "engine_v1"
+      },
+      "50": {
+        "power": 3,
+        "weight": -1,
+        "part.id": "d1ecac4e-0ff7-4891-a477-aa47e56c2666",
+        "part.name.en": "Power Block SC1",
+        "part.category": "power",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "This block powers up parts which require energy",
+        "part.drawing.function": "power_v1"
+      },
+      "57": {
+        "power": -1,
+        "weight": 3,
+        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c",
+        "part.name.en": "Gasoline Engine v1",
+        "part.category": "weight",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Engine allows bot to carry around weight of its parts",
+        "part.drawing.function": "engine_v1"
+      },
+      "58": {
+        "power": -1,
+        "weight": 3,
+        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c",
+        "part.name.en": "Gasoline Engine v1",
+        "part.category": "weight",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Engine allows bot to carry around weight of its parts",
+        "part.drawing.function": "engine_v1"
+      },
+      "59": {
+        "power": -1,
+        "weight": 3,
+        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c",
+        "part.name.en": "Gasoline Engine v1",
+        "part.category": "weight",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Engine allows bot to carry around weight of its parts",
+        "part.drawing.function": "engine_v1"
+      },
+      "67": {
+        "power": -1,
+        "weight": 3,
+        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c",
+        "part.name.en": "Gasoline Engine v1",
+        "part.category": "weight",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Engine allows bot to carry around weight of its parts",
+        "part.drawing.function": "engine_v1"
+      }
+    }
+  },
+  {
+    "name": "Flak Cannon Bot v1.0",
+    "parts": {
+      "4": {
+        "weight": -2,
+        "part.id": "6963bcec-5e73-45b3-9187-8daf23a304b2",
+        "part.name.en": "Steel Armor",
+        "part.category": "armor",
+        "hit_points.max": 4,
+        "hit_points.left": 4,
+        "part.description.en": "Tough & heavy piece of metal which blocks incoming damage",
+        "part.drawing.function": "steel-armor_v1"
+      },
+      "12": {
+        "weight": -2,
+        "part.id": "6963bcec-5e73-45b3-9187-8daf23a304b2",
+        "part.name.en": "Steel Armor",
+        "part.category": "armor",
+        "hit_points.max": 4,
+        "hit_points.left": 4,
+        "part.description.en": "Tough & heavy piece of metal which blocks incoming damage",
+        "part.drawing.function": "steel-armor_v1"
+      },
+      "13": {
+        "power": -4,
+        "weight": -3,
+        "part.id": "f94cb8b3-90a6-4b34-9b70-d80779a811b0",
+        "part.name.en": "Energy Shield STD-1",
+        "part.category": "armor",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Absorbs incoming damage to covered parts, regenerates every turn",
+        "part.drawing.function": "energy-shield_v1",
+        "shield_points.coverage": 3,
+        "shield_points.regen_rate": 1
+      },
+      "14": {
+        "weight": -2,
+        "part.id": "6963bcec-5e73-45b3-9187-8daf23a304b2",
+        "part.name.en": "Steel Armor",
+        "part.category": "armor",
+        "hit_points.max": 4,
+        "hit_points.left": 4,
+        "part.description.en": "Tough & heavy piece of metal which blocks incoming damage",
+        "part.drawing.function": "steel-armor_v1"
+      },
+      "21": {
+        "power": -1,
+        "weight": -1,
+        "part.id": "73c2a233-3ab6-4bb9-8d69-23ad0b4ddf89",
+        "part.name.en": "Silicon CPU Mark I",
+        "action_points": 1,
+        "part.category": "ap",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "CPU is used for targeting & firing bot weapons",
+        "part.drawing.function": "cpu_v1"
+      },
+      "22": {
+        "power": -1,
+        "weight": -2,
+        "part.id": "88f83497-d74a-417a-9518-ef9edb1b5e40",
+        "part.name.en": "Flak Cannon HMP-4",
+        "action_points": -2,
+        "part.category": "weapon",
+        "cooldown.turns": 1,
+        "damage.hp.base": 1,
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Scatters hot metal pellets along line of fire for multiple hits",
+        "damage.splash.params": {
+          "label": "4 pellets in one burst",
+          "projectiles": 4
+        },
+        "damage.affects_points": "both",
+        "part.drawing.function": "flak-cannon_v1",
+        "damage.splash.function": "scatter"
+      },
+      "23": {
+        "power": -1,
+        "weight": -1,
+        "part.id": "73c2a233-3ab6-4bb9-8d69-23ad0b4ddf89",
+        "part.name.en": "Silicon CPU Mark I",
+        "action_points": 1,
+        "part.category": "ap",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "CPU is used for targeting & firing bot weapons",
+        "part.drawing.function": "cpu_v1"
+      },
+      "29": {
+        "weight": -2,
+        "part.id": "6963bcec-5e73-45b3-9187-8daf23a304b2",
+        "part.name.en": "Steel Armor",
+        "part.category": "armor",
+        "hit_points.max": 4,
+        "hit_points.left": 4,
+        "part.description.en": "Tough & heavy piece of metal which blocks incoming damage",
+        "part.drawing.function": "steel-armor_v1"
+      },
+      "30": {
+        "power": 3,
+        "weight": -1,
+        "part.id": "d1ecac4e-0ff7-4891-a477-aa47e56c2666",
+        "part.name.en": "Power Block SC1",
+        "part.category": "power",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "This block powers up parts which require energy",
+        "part.drawing.function": "power_v1"
+      },
+      "31": {
+        "power": -1,
+        "weight": -1,
+        "part.id": "73c2a233-3ab6-4bb9-8d69-23ad0b4ddf89",
+        "part.name.en": "Silicon CPU Mark I",
+        "action_points": 1,
+        "part.category": "ap",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "CPU is used for targeting & firing bot weapons",
+        "part.drawing.function": "cpu_v1"
+      },
+      "32": {
+        "power": 3,
+        "weight": -1,
+        "part.id": "d1ecac4e-0ff7-4891-a477-aa47e56c2666",
+        "part.name.en": "Power Block SC1",
+        "part.category": "power",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "This block powers up parts which require energy",
+        "part.drawing.function": "power_v1"
+      },
+      "33": {
+        "weight": -2,
+        "part.id": "6963bcec-5e73-45b3-9187-8daf23a304b2",
+        "part.name.en": "Steel Armor",
+        "part.category": "armor",
+        "hit_points.max": 4,
+        "hit_points.left": 4,
+        "part.description.en": "Tough & heavy piece of metal which blocks incoming damage",
+        "part.drawing.function": "steel-armor_v1"
+      },
+      "38": {
+        "power": -1,
+        "weight": 3,
+        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c",
+        "part.name.en": "Gasoline Engine v1",
+        "part.category": "weight",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Engine allows bot to carry around weight of its parts",
+        "part.drawing.function": "engine_v1"
+      },
+      "39": {
+        "power": 3,
+        "weight": -1,
+        "part.id": "d1ecac4e-0ff7-4891-a477-aa47e56c2666",
+        "part.name.en": "Power Block SC1",
+        "part.category": "power",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "This block powers up parts which require energy",
+        "part.drawing.function": "power_v1"
+      },
+      "40": {
+        "power": -1,
+        "weight": 3,
+        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c",
+        "part.name.en": "Gasoline Engine v1",
+        "part.category": "weight",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Engine allows bot to carry around weight of its parts",
+        "part.drawing.function": "engine_v1"
+      },
+      "41": {
+        "power": 3,
+        "weight": -1,
+        "part.id": "d1ecac4e-0ff7-4891-a477-aa47e56c2666",
+        "part.name.en": "Power Block SC1",
+        "part.category": "power",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "This block powers up parts which require energy",
+        "part.drawing.function": "power_v1"
+      },
+      "42": {
+        "power": -1,
+        "weight": 3,
+        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c",
+        "part.name.en": "Gasoline Engine v1",
+        "part.category": "weight",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Engine allows bot to carry around weight of its parts",
+        "part.drawing.function": "engine_v1"
+      },
+      "48": {
+        "power": 3,
+        "weight": -1,
+        "part.id": "d1ecac4e-0ff7-4891-a477-aa47e56c2666",
+        "part.name.en": "Power Block SC1",
+        "part.category": "power",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "This block powers up parts which require energy",
+        "part.drawing.function": "power_v1"
+      },
+      "49": {
+        "power": -1,
+        "weight": -2,
+        "part.id": "1792db4a-9549-4e94-9d77-eb779c98a234",
+        "part.name.en": "EMP Missile SB-1",
+        "action_points": -3,
+        "part.category": "weapon",
+        "cooldown.turns": 1,
+        "damage.hp.base": 3,
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Anti-shield explosive missile, useless to deal actual damage",
+        "damage.splash.params": {
+          "label": "radius up to 3 grid cells",
+          "radius": 3
+        },
+        "damage.affects_points": "shield",
+        "part.drawing.function": "emp-missile_v1",
+        "damage.splash.function": "explosion"
+      },
+      "50": {
+        "power": 3,
+        "weight": -1,
+        "part.id": "d1ecac4e-0ff7-4891-a477-aa47e56c2666",
+        "part.name.en": "Power Block SC1",
+        "part.category": "power",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "This block powers up parts which require energy",
+        "part.drawing.function": "power_v1"
+      },
+      "57": {
+        "power": -1,
+        "weight": 3,
+        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c",
+        "part.name.en": "Gasoline Engine v1",
+        "part.category": "weight",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Engine allows bot to carry around weight of its parts",
+        "part.drawing.function": "engine_v1"
+      },
+      "58": {
+        "power": -1,
+        "weight": 3,
+        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c",
+        "part.name.en": "Gasoline Engine v1",
+        "part.category": "weight",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Engine allows bot to carry around weight of its parts",
+        "part.drawing.function": "engine_v1"
+      },
+      "59": {
+        "power": -1,
+        "weight": 3,
+        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c",
+        "part.name.en": "Gasoline Engine v1",
+        "part.category": "weight",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Engine allows bot to carry around weight of its parts",
+        "part.drawing.function": "engine_v1"
+      },
+      "66": {
+        "power": -1,
+        "weight": 3,
+        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c",
+        "part.name.en": "Gasoline Engine v1",
+        "part.category": "weight",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Engine allows bot to carry around weight of its parts",
+        "part.drawing.function": "engine_v1"
+      },
+      "67": {
+        "power": -1,
+        "weight": 3,
+        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c",
+        "part.name.en": "Gasoline Engine v1",
+        "part.category": "weight",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Engine allows bot to carry around weight of its parts",
+        "part.drawing.function": "engine_v1"
+      },
+      "68": {
+        "power": -1,
+        "weight": 3,
+        "part.id": "8815c1fc-189c-41f3-bd7b-2c9376e2ca1c",
+        "part.name.en": "Gasoline Engine v1",
+        "part.category": "weight",
+        "hit_points.max": 1,
+        "hit_points.left": 1,
+        "part.description.en": "Engine allows bot to carry around weight of its parts",
+        "part.drawing.function": "engine_v1"
       }
     }
   }

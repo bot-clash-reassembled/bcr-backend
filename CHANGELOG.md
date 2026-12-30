@@ -2,6 +2,17 @@
 
 Reflecting any significant changes per [keep a changelog](https://keepachangelog.com/en/1.1.0/) approach.
 
+## [Unreleased]
+
+### Added
+- Added coverage-based energy shields that absorb damage and regenerate during battles.
+- Added Flak Cannon and EMP Missile weapons, plus Machine Gun Bot v2.0 and Flak Cannon Bot v1.0 design templates.
+
+### Changed
+- Battle damage and targeting now account for shield points, including shield-only damage and scatter splash damage.
+- Weapon data now specifies affected damage points and uses structured `damage.splash.params` objects.
+- System-user provisioning uses the updated bot templates, and league provisioning selects each system user's design with the highest slot.
+- Battle-grid calculations now use each bot's hull grid size instead of global value - step towards multiple hull types.
 
 ## [v1.1] - 2026-12-13
 
@@ -23,4 +34,11 @@ Reflecting any significant changes per [keep a changelog](https://keepachangelog
 
 ## [v1.0] - 2026-11-22
 
-Initial public release of OSS version.
+### Added
+- Initial public release of OSS version.
+
+
+[Unreleased]: https://github.com/bot-clash-reassembled/bcr-backend/compare/v1.1...HEAD
+[v1.1]: https://github.com/bot-clash-reassembled/bcr-backend/compare/v1.0.1...v1.1
+[v1.0.1]: https://github.com/bot-clash-reassembled/bcr-backend/compare/v1.0...v1.0.1
+[v1.0]: https://github.com/bot-clash-reassembled/bcr-backend/releases/tag/v1.0
