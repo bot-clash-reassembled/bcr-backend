@@ -554,7 +554,7 @@
       },
       "13": {
         "power": -4,
-        "weight": -2,
+        "weight": -3,
         "part.id": "f94cb8b3-90a6-4b34-9b70-d80779a811b0",
         "part.name.en": "Energy Shield STD-1",
         "part.category": "armor",
@@ -828,7 +828,7 @@
       },
       "13": {
         "power": -4,
-        "weight": -2,
+        "weight": -3,
         "part.id": "f94cb8b3-90a6-4b34-9b70-d80779a811b0",
         "part.name.en": "Energy Shield STD-1",
         "part.category": "armor",

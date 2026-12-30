@@ -158,7 +158,7 @@
     "shield_points.coverage": 3,
     "shield_points.regen_rate": 1,
     "power": -4,
-    "weight": -2,
+    "weight": -3,
     "part.drawing.function": "energy-shield_v1",
     "part.category": "armor",
     "part.id": "f94cb8b3-90a6-4b34-9b70-d80779a811b0"
